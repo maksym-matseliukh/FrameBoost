@@ -42,6 +42,11 @@
       }
     }
   </script>
+
+  <!-- ЛР №10: стилі плагінів через CDN (jsDelivr), версії зафіксовані -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body id="top" class="min-h-screen bg-ink font-sans text-base leading-normal text-white antialiased">
@@ -77,6 +82,7 @@
               <ul class="flex flex-col pl-4 md:absolute md:left-0 md:top-full md:mt-2 md:w-52 md:rounded-lg md:border md:border-primary/30 md:bg-surface md:p-2 md:shadow-lg md:shadow-black/40">
                 <li><a class="flex min-h-11 items-center rounded px-3 text-sm text-muted transition-colors hover:bg-primary/10 hover:text-white" href="#approach">Методологія</a></li>
                 <li><a class="flex min-h-11 items-center rounded px-3 text-sm text-muted transition-colors hover:bg-primary/10 hover:text-white" href="#features">Можливості</a></li>
+                <li><a class="flex min-h-11 items-center rounded px-3 text-sm text-muted transition-colors hover:bg-primary/10 hover:text-white" href="#builds">Приклади збірок</a></li>
                 <li><a class="flex min-h-11 items-center rounded px-3 text-sm text-muted transition-colors hover:bg-primary/10 hover:text-white" href="#video">Відео-пояснення</a></li>
                 <li><a class="flex min-h-11 items-center rounded px-3 text-sm text-muted transition-colors hover:bg-primary/10 hover:text-white" href="#feedback">Зворотний зв’язок</a></li>
                 <li class="hidden md:block xl:hidden"><a class="flex min-h-11 items-center rounded px-3 text-sm text-muted transition-colors hover:bg-primary/10 hover:text-white" href="#contacts">Контакти</a></li>
@@ -107,12 +113,16 @@
         <div class="flex flex-col items-start gap-6 md:max-w-[560px] md:flex-1">
           <p class="text-sm font-semibold uppercase tracking-widest text-primary">PC bottleneck calculator</p>
           <h1 id="hero-title" class="text-4xl font-bold leading-tight md:text-5xl">Дізнайтеся до покупки, чи не обмежує процесор вашу <span class="text-primary">відеокарту</span></h1>
+          <p class="min-h-14 text-lg font-semibold sm:min-h-7">
+            <span class="sr-only">FrameBoost допоможе знайти слабку ланку, спланувати апгрейд і порівняти CPU та GPU.</span>
+            <span aria-hidden="true">FrameBoost допоможе <span id="typed-text" class="text-primary">знайти слабку ланку.</span></span>
+          </p>
           <p class="max-w-[48ch] text-muted">Підберіть CPU та GPU під свої ігри. Оцініть баланс збірки, знайдіть слабку ланку й апгрейд без зайвих витрат.</p>
           <a class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary px-8 py-4 font-semibold text-ink transition-colors duration-150 hover:bg-primary-hover hover:shadow-[0_0_12px_rgba(0,180,255,0.45)] active:bg-primary-pressed md:w-auto" href="#calculator">Розрахувати bottleneck</a>
           <p class="flex items-center gap-2 text-sm text-muted"><i class="fa-solid fa-circle-info text-primary" aria-hidden="true"></i> Без реєстрації. Дані збережено лише у вашому браузері.</p>
         </div>
         <div class="hero-img min-w-0 overflow-hidden rounded-2xl md:flex-1">
-  <img class="h-auto w-full origin-right scale-[1.4]" src="assets/images/hero.webp" alt="Ігровий ПК із прозорою панеллю та синім підсвічуванням вентиляторів" width="1344" height="768" fetchpriority="high" decoding="async">
+  <img class="h-auto w-full origin-right " src="assets/images/hero.webp" alt="Ігровий ПК із прозорою панеллю та синім підсвічуванням вентиляторів" width="1344" height="768" fetchpriority="high" decoding="async">
 </div>
       </div>
     </section>
@@ -277,11 +287,128 @@
       </div>
     </section>
 
+    <!-- ===================== ЛР №10: Swiper.js + Fancybox ===================== -->
+    <section class="py-12" id="builds" aria-labelledby="builds-title">
+      <div class="mx-auto w-full max-w-[1200px] px-4">
+        <header class="mb-8 flex flex-col gap-2">
+          <p class="text-sm font-semibold uppercase tracking-widest text-primary">03 / Портфоліо</p>
+          <h2 id="builds-title" class="text-2xl font-bold leading-tight md:text-4xl">Приклади збірок під різні задачі</h2>
+          <p class="max-w-[60ch] text-muted">Це навчальні сценарії, а не відгуки чи виміряні результати. Гортайте картки стрілками або свайпом.</p>
+        </header>
+
+        <div class="swiper builds-swiper" aria-label="Слайдер прикладів збірок">
+          <div class="swiper-wrapper">
+              <article class="swiper-slide !h-auto">
+                <div class="flex h-full flex-col items-start gap-3 rounded-2xl border border-primary/30 bg-surface p-5">
+                  <img class="h-12 w-12" src="assets/icons/icon-speed.svg" alt="" width="48" height="48">
+                  <p class="text-xs font-semibold uppercase tracking-wider text-primary">1080p · кіберспорт</p>
+                  <h3 class="text-lg font-semibold">Ryzen 5 7600 + RTX 4060</h3>
+                  <p class="flex-1 text-sm text-muted">У кіберспорті на 1080p частота кадрів часто впирається в процесор. Дивіться на мінімальний FPS.</p>
+                  <p class="text-sm">Перевірити: частоту монітора</p>
+                </div>
+              </article>
+              <article class="swiper-slide !h-auto">
+                <div class="flex h-full flex-col items-start gap-3 rounded-2xl border border-primary/30 bg-surface p-5">
+                  <img class="h-12 w-12" src="assets/icons/icon-gpu.svg" alt="" width="48" height="48">
+                  <p class="text-xs font-semibold uppercase tracking-wider text-primary">1440p · AAA</p>
+                  <h3 class="text-lg font-semibold">Ryzen 7 7800X3D + RTX 4070 SUPER</h3>
+                  <p class="flex-1 text-sm text-muted">Зв’язка для вимогливих ігор. Навантаження на CPU та GPU залежить від конкретної гри.</p>
+                  <p class="text-sm">Перевірити: потужність блока живлення</p>
+                </div>
+              </article>
+              <article class="swiper-slide !h-auto">
+                <div class="flex h-full flex-col items-start gap-3 rounded-2xl border border-primary/30 bg-surface p-5">
+                  <img class="h-12 w-12" src="assets/icons/icon-cpu.svg" alt="" width="48" height="48">
+                  <p class="text-xs font-semibold uppercase tracking-wider text-primary">1440p · баланс</p>
+                  <h3 class="text-lg font-semibold">Core i5-13400F + RX 7800 XT</h3>
+                  <p class="flex-1 text-sm text-muted">Приклад середньої збірки. Перед покупкою звірте сокет і сумісність плати.</p>
+                  <p class="text-sm">Перевірити: сокет LGA1700</p>
+                </div>
+              </article>
+              <article class="swiper-slide !h-auto">
+                <div class="flex h-full flex-col items-start gap-3 rounded-2xl border border-primary/30 bg-surface p-5">
+                  <img class="h-12 w-12" src="assets/icons/icon-gpu.svg" alt="" width="48" height="48">
+                  <p class="text-xs font-semibold uppercase tracking-wider text-primary">4K · графіка</p>
+                  <h3 class="text-lg font-semibold">Ryzen 5 7600 + RTX 4070 SUPER</h3>
+                  <p class="flex-1 text-sm text-muted">У 4K основне навантаження зазвичай лягає на відеокарту, тому вплив CPU меншає.</p>
+                  <p class="text-sm">Перевірити: обсяг відеопам’яті</p>
+                </div>
+              </article>
+              <article class="swiper-slide !h-auto">
+                <div class="flex h-full flex-col items-start gap-3 rounded-2xl border border-primary/30 bg-surface p-5">
+                  <img class="h-12 w-12" src="assets/icons/icon-speed.svg" alt="" width="48" height="48">
+                  <p class="text-xs font-semibold uppercase tracking-wider text-primary">1080p · апгрейд</p>
+                  <h3 class="text-lg font-semibold">Core i5-13400F + RTX 4060</h3>
+                  <p class="flex-1 text-sm text-muted">Перед заміною деталей виміряйте завантаження GPU: так видно, що оновлювати першим.</p>
+                  <p class="text-sm">Перевірити: двоканальну пам’ять</p>
+                </div>
+              </article>
+              <article class="swiper-slide !h-auto">
+                <div class="flex h-full flex-col items-start gap-3 rounded-2xl border border-primary/30 bg-surface p-5">
+                  <img class="h-12 w-12" src="assets/icons/icon-cpu.svg" alt="" width="48" height="48">
+                  <p class="text-xs font-semibold uppercase tracking-wider text-primary">1440p · стратегії</p>
+                  <h3 class="text-lg font-semibold">Ryzen 7 7800X3D + RX 7800 XT</h3>
+                  <p class="flex-1 text-sm text-muted">Стратегії та симулятори сильніше залежать від процесора, ніж пейзажні AAA-ігри.</p>
+                  <p class="text-sm">Перевірити: BIOS і профіль EXPO</p>
+                </div>
+              </article>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+          <button type="button" class="builds-prev inline-flex h-11 w-11 items-center justify-center rounded-lg border border-primary/40 text-primary hover:bg-primary/10" aria-label="Попередня збірка"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+          <div class="builds-pagination !w-auto text-center"></div>
+          <button type="button" class="builds-next inline-flex h-11 w-11 items-center justify-center rounded-lg border border-primary/40 text-primary hover:bg-primary/10" aria-label="Наступна збірка"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          <button type="button" id="autoplayToggle" class="min-h-11 rounded-lg border border-primary/40 px-4 text-sm text-primary hover:bg-primary/10" hidden>Пауза</button>
+        </div>
+
+        <h3 class="mb-2 mt-12 text-xl font-semibold">Галерея: ПК зблизька</h3>
+        <p class="mb-4 text-sm text-muted">Фото ігрових збірок. Натисніть на фото, щоб відкрити альбом і збільшити.</p>
+        <ul class="flex flex-wrap justify-center gap-6">
+          <li class="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
+            <a class="group block overflow-hidden rounded-2xl border border-primary/30 bg-surface" href="assets/images/gallery/white-build-side.webp" data-fancybox="frameboost-gallery" data-caption="Біла збірка: вигляд збоку">
+              <img class="aspect-square w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.03]" src="assets/images/gallery/white-build-side-thumb.webp" alt="Білий ПК з RGB-вентиляторами та відеокартою GeForce RTX" width="600" height="600" loading="lazy">
+            </a>
+          </li>
+          <li class="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
+            <a class="group block overflow-hidden rounded-2xl border border-primary/30 bg-surface" href="assets/images/gallery/white-build-front.webp" data-fancybox="frameboost-gallery" data-caption="Біла збірка: вигляд спереду">
+              <img class="aspect-square w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.03]" src="assets/images/gallery/white-build-front-thumb.webp" alt="Білий корпус Lian Li з рожевим підсвічуванням" width="600" height="600" loading="lazy">
+            </a>
+          </li>
+          <li class="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
+            <a class="group block overflow-hidden rounded-2xl border border-primary/30 bg-surface" href="assets/images/gallery/white-build-rear.webp" data-fancybox="frameboost-gallery" data-caption="Задня панель і порти">
+              <img class="aspect-square w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.03]" src="assets/images/gallery/white-build-rear-thumb.webp" alt="Задня панель білого ПК з портами та кабелем живлення" width="600" height="600" loading="lazy">
+            </a>
+          </li>
+          <li class="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
+            <a class="group block overflow-hidden rounded-2xl border border-primary/30 bg-surface" href="assets/images/gallery/white-build-screen.webp" data-fancybox="frameboost-gallery" data-caption="Екран СЖО та відеокарта">
+              <img class="aspect-square w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.03]" src="assets/images/gallery/white-build-screen-thumb.webp" alt="Екран водяного охолодження з температурами CPU та GPU" width="600" height="600" loading="lazy">
+            </a>
+          </li>
+          <li class="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
+            <a class="group block overflow-hidden rounded-2xl border border-primary/30 bg-surface" href="assets/images/gallery/blue-build.webp" data-fancybox="frameboost-gallery" data-caption="Збірка з синім підсвічуванням">
+              <img class="aspect-square w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.03]" src="assets/images/gallery/blue-build-thumb.webp" alt="ПК із синім підсвічуванням у темряві" width="600" height="600" loading="lazy">
+            </a>
+          </li>
+          <li class="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
+            <a class="group block overflow-hidden rounded-2xl border border-primary/30 bg-surface" href="assets/images/gallery/blue-build-closeup.webp" data-fancybox="frameboost-gallery" data-caption="Синя збірка зблизька">
+              <img class="aspect-square w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.03]" src="assets/images/gallery/blue-build-closeup-thumb.webp" alt="Система охолодження Arctic і відеокарта MSI зблизька" width="600" height="600" loading="lazy">
+            </a>
+          </li>
+          <li class="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
+            <a class="group block overflow-hidden rounded-2xl border border-primary/30 bg-surface" href="assets/images/gallery/red-blue-build.webp" data-fancybox="frameboost-gallery" data-caption="Червоно-синя збірка">
+              <img class="aspect-square w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.03]" src="assets/images/gallery/red-blue-build-thumb.webp" alt="ПК із червоно-синім підсвічуванням і кабелями" width="511" height="511" loading="lazy">
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- approach: 1 → 3 колонки -->
     <section class="py-12" id="approach" aria-labelledby="approach-title">
       <div class="mx-auto w-full max-w-[1200px] px-4">
         <header class="mb-8 flex flex-col gap-2">
-          <p class="text-sm font-semibold uppercase tracking-widest text-primary">03 / Підхід</p>
+          <p class="text-sm font-semibold uppercase tracking-widest text-primary">04 / Підхід</p>
           <h2 id="approach-title" class="text-2xl font-bold leading-tight md:text-4xl">Ваш ПК. Ваші дані. Ваш контроль.</h2>
         </header>
 
@@ -307,7 +434,7 @@
     <section class="py-12" id="video" aria-labelledby="video-title">
       <div class="mx-auto w-full max-w-[1200px] px-4">
         <header class="mb-8 flex flex-col gap-2">
-          <p class="text-sm font-semibold uppercase tracking-widest text-primary">04 / Відео</p>
+          <p class="text-sm font-semibold uppercase tracking-widest text-primary">05 / Відео</p>
           <h2 id="video-title" class="text-2xl font-bold leading-tight md:text-4xl">Bottleneck у 2026: відео та поради</h2>
           <p class="max-w-[60ch] text-muted">Подивіться відео-пояснення, а нижче знайдіть короткі поради, як перевірити баланс CPU та GPU у сучасних іграх.</p>
         </header>
@@ -360,7 +487,7 @@
     <section class="py-12" id="feedback" aria-labelledby="feedback-title">
       <div class="mx-auto grid w-full max-w-[1200px] grid-cols-1 gap-8 px-4 lg:grid-cols-5">
         <div class="flex flex-col gap-4 lg:col-span-2">
-          <p class="text-sm font-semibold uppercase tracking-widest text-primary">05 / Зворотний зв’язок</p>
+          <p class="text-sm font-semibold uppercase tracking-widest text-primary">06 / Зворотний зв’язок</p>
           <h2 id="feedback-title" class="text-2xl font-bold leading-tight md:text-4xl">Знайшли неточність у розрахунку? Напишіть нам</h2>
           <p class="max-w-[48ch] text-muted">Розкажіть про помилку, ідею чи комплектуючі, яких не вистачає в калькуляторі. Ми читаємо кожне повідомлення.</p>
           <ul class="flex flex-col gap-3 text-sm text-muted">
@@ -466,7 +593,7 @@
     <section class="py-12" id="contacts" aria-labelledby="contacts-title">
       <div class="mx-auto grid w-full max-w-[1200px] grid-cols-1 gap-8 px-4 lg:grid-cols-5">
         <div class="flex flex-col gap-4 lg:col-span-2">
-          <p class="text-sm font-semibold uppercase tracking-widest text-primary">06 / Контакти</p>
+          <p class="text-sm font-semibold uppercase tracking-widest text-primary">07 / Контакти</p>
           <h2 id="contacts-title" class="text-2xl font-bold leading-tight md:text-4xl">Де нас знайти</h2>
           <address class="flex flex-col gap-3 not-italic text-muted">
             <span class="flex items-start gap-3"><i class="fa-solid fa-location-dot mt-1 text-primary" aria-hidden="true"></i> <span>м. Львів, вул. Митрополита Андрея, 5</span></span>
@@ -535,6 +662,7 @@
           <ul class="flex flex-col">
             <li><a class="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-white" href="#approach">Методологія</a></li>
             <li><a class="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-white" href="#features">Можливості</a></li>
+            <li><a class="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-white" href="#builds">Приклади збірок</a></li>
             <li><a class="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-white" href="#privacy">Приватність</a></li>
             <li><a class="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-white" href="#video">Відео-пояснення</a></li>
             <li><a class="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-white" href="#contacts">Контакти</a></li>
@@ -576,6 +704,12 @@
   </dialog>
 
   <script src="assets/js/validation.js" defer></script>
+
+  <!-- ЛР №10: плагіни Vanilla JS через CDN, далі їх ініціалізація -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <script src="assets/js/media.js"></script>
   <script>
     // Мобільне меню: перемикаємо клас hidden та aria-expanded
     const menuToggle = document.getElementById('menu-toggle');

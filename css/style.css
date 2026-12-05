@@ -95,3 +95,21 @@ body:has(dialog[open]) {
     transition: none !important;
   }
 }
+
+/* 7. Медіакомпоненти (ЛР №10): токени проєкту для Swiper і Fancybox */
+.builds-swiper,
+.builds-pagination {
+  --swiper-theme-color: var(--color-primary);
+  --swiper-pagination-bullet-inactive-color: #9aa7bd;
+  --swiper-pagination-bullet-inactive-opacity: 0.5;
+  --swiper-pagination-bullet-size: 10px;
+}
+
+/* Якщо CDN зі Swiper недоступний, картки не вилазять за межі сторінки */
+.builds-swiper {
+  overflow: hidden;
+}
+
+.fancybox__container {
+  --fancybox-accent-color: var(--color-primary);
+}

@@ -1,10 +1,21 @@
-# FrameBoost — форма зворотного зв'язку (ЛР №9)
+# FrameBoost — лендинг (ЛР №9–10)
 
 Адаптивна форма зворотного зв'язку з клієнтською валідацією, вбудована в лендинг **FrameBoost** (калькулятор bottleneck для ПК).
 Стек: HTML5 + Tailwind CSS (CDN) + Vanilla JavaScript. Без сторонніх бібліотек для валідації.
 
 > **Важливо.** Реального надсилання даних немає: бекенд не підключено. Скрипт перехоплює `submit`
 > (`preventDefault()`), перевіряє поля, показує модальне вікно «Імітація успішного надсилання» і очищає форму.
+
+## ЛР №10: медіакомпоненти (CDN, Vanilla JS)
+
+| Бібліотека | Версія | Де використано |
+|---|---|---|
+| Swiper.js | 11.2.10 | секція `#builds`: 6 слайдів, autoplay 3,5 с, стрілки, пагінація, 1 / 2 / 3 слайди |
+| Fancybox | 5.0.36 | галерея `frameboost-gallery`: 7 фото, fade, зум до 3× |
+| Typed.js | 2.1.0 | друкований рядок у Hero |
+
+Ініціалізація: `assets/js/media.js`. Фото ігрових збірок для галереї лежать в `assets/images/gallery/`.
+При `prefers-reduced-motion` автопрокрутка й друкування вимкнені.
 
 ## Структура
 
@@ -15,7 +26,8 @@
 │   └── style.css               # токени, :focus-visible, стани полів (data-state), модалка
 ├── assets/
 │   ├── js/validation.js        # уся логіка валідації
-│   ├── images/                 # hero.webp, logo.svg
+│   ├── js/media.js             # Swiper, Fancybox, Typed.js (ЛР №10)
+│   ├── images/                 # hero.webp, logo.svg, gallery/
 │   └── icons/                  # icon-*.svg
 └── README.md
 ```
@@ -48,7 +60,7 @@
 
 ## Запуск локально
 
-Збірка не потрібна: відкрийте `index.html` у браузері або запустіть, наприклад, `python -m http.server 8000`
+Для плагінів потрібен інтернет (CDN). Збірка не потрібна: відкрийте `index.html` у браузері або запустіть, наприклад, `python -m http.server 8000`
 і перейдіть на `http://localhost:8000`.
 
 ## Git і деплой
@@ -56,7 +68,7 @@
 ```bash
 git init
 git add .
-git commit -m "feat: додано форму зворотного зв'язку з ШІ-валідацією та модальним вікном"
+git commit -m "feat: інтегровано Swiper.js, Fancybox та Typed.js через CDN"
 git branch -M main
 git remote add origin https://github.com/<ваш-логін>/<репозиторій>.git
 git push -u origin main
