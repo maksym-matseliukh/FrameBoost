@@ -113,3 +113,17 @@ body:has(dialog[open]) {
 .fancybox__container {
   --fancybox-accent-color: var(--color-primary);
 }
+
+/* 8. Калькулятор блока живлення (ЛР №11) */
+.psu-bar { display: flex; height: 16px; overflow: hidden; border-radius: 8px; background: var(--color-background); }
+.psu-bar span { transition: width 0.3s ease; }
+.psu-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+[data-seg="base"] { background: #5c6b85; }
+[data-seg="cpu"] { background: #00b4ff; }
+[data-seg="gpu"] { background: #2f6bff; }
+[data-seg="extra"] { background: #2ed47a; }
+[data-seg="oc"] { background: #ffb020; }
+.psu-verdict { border: 1.5px solid #5c6b85; border-radius: 8px; padding: 12px; font-weight: 600; }
+.psu-verdict[data-level="ok"] { border-color: var(--color-success); }
+.psu-verdict[data-level="warn"] { border-color: #ffb020; }
+.psu-verdict[data-level="bad"] { border-color: var(--color-error); }

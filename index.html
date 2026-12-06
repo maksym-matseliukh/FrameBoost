@@ -47,6 +47,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css">
 
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body id="top" class="min-h-screen bg-ink font-sans text-base leading-normal text-white antialiased">
@@ -82,6 +83,7 @@
               <ul class="flex flex-col pl-4 md:absolute md:left-0 md:top-full md:mt-2 md:w-52 md:rounded-lg md:border md:border-primary/30 md:bg-surface md:p-2 md:shadow-lg md:shadow-black/40">
                 <li><a class="flex min-h-11 items-center rounded px-3 text-sm text-muted transition-colors hover:bg-primary/10 hover:text-white" href="#approach">Методологія</a></li>
                 <li><a class="flex min-h-11 items-center rounded px-3 text-sm text-muted transition-colors hover:bg-primary/10 hover:text-white" href="#features">Можливості</a></li>
+                <li><a class="flex min-h-11 items-center rounded px-3 text-sm text-muted transition-colors hover:bg-primary/10 hover:text-white" href="#psu">Блок живлення</a></li>
                 <li><a class="flex min-h-11 items-center rounded px-3 text-sm text-muted transition-colors hover:bg-primary/10 hover:text-white" href="#builds">Приклади збірок</a></li>
                 <li><a class="flex min-h-11 items-center rounded px-3 text-sm text-muted transition-colors hover:bg-primary/10 hover:text-white" href="#video">Відео-пояснення</a></li>
                 <li><a class="flex min-h-11 items-center rounded px-3 text-sm text-muted transition-colors hover:bg-primary/10 hover:text-white" href="#feedback">Зворотний зв’язок</a></li>
@@ -242,11 +244,110 @@
       </div>
     </section>
 
+    <!-- ===================== ЛР №11: віджет «Калькулятор блока живлення» ===================== -->
+    <section class="py-12" id="psu" aria-labelledby="psu-title">
+      <div class="mx-auto w-full max-w-[1200px] px-4">
+        <header class="mb-8 flex flex-col gap-2">
+          <p class="text-sm font-semibold uppercase tracking-widest text-primary">02 / Живлення</p>
+          <h2 id="psu-title" class="text-2xl font-bold leading-tight md:text-4xl">Який блок живлення потрібен вашій збірці</h2>
+          <p class="max-w-[60ch] text-muted">Результат оновлюється одразу. Це орієнтовна навчальна модель: перед покупкою звірте вимоги виробника відеокарти.</p>
+        </header>
+
+        <div data-psu-widget>
+        <div class="mb-4 flex flex-wrap items-center gap-3">
+          <span class="text-sm text-muted">Швидкий старт:</span>
+          <button type="button" class="min-h-11 rounded-lg border border-primary/40 px-4 text-sm text-primary transition-colors hover:bg-primary/10" data-preset="esports">Кіберспорт</button>
+          <button type="button" class="min-h-11 rounded-lg border border-primary/40 px-4 text-sm text-primary transition-colors hover:bg-primary/10" data-preset="aaa">AAA 1440p</button>
+          <button type="button" class="min-h-11 rounded-lg border border-primary/40 px-4 text-sm text-primary transition-colors hover:bg-primary/10" data-preset="max">Максимум</button>
+        </div>
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <form id="psu-form" class="grid grid-cols-1 content-start gap-4 rounded-2xl border border-primary/30 bg-surface p-6 sm:grid-cols-2" novalidate>
+            <div class="flex min-w-0 flex-col gap-2">
+              <label class="text-sm font-medium" for="psu-cpu">Процесор</label>
+              <select id="psu-cpu" name="cpu" class="field min-h-11 w-full rounded-lg border-[1.5px] border-line bg-ink px-3 py-2 text-base text-white" aria-describedby="psu-cpu-error">
+                <option value="r5-7600" selected>Ryzen 5 7600</option>
+                <option value="i5-13400f">Core i5-13400F</option>
+                <option value="r7-7800x3d">Ryzen 7 7800X3D</option>
+              </select>
+              <p id="psu-cpu-error" class="text-sm text-error" aria-live="polite"></p>
+            </div>
+            <div class="flex min-w-0 flex-col gap-2">
+              <label class="text-sm font-medium" for="psu-gpu">Відеокарта</label>
+              <select id="psu-gpu" name="gpu" class="field min-h-11 w-full rounded-lg border-[1.5px] border-line bg-ink px-3 py-2 text-base text-white" aria-describedby="psu-gpu-error">
+                <option value="rtx4060" selected>GeForce RTX 4060</option>
+                <option value="rtx4070s">GeForce RTX 4070 SUPER</option>
+                <option value="rx7800xt">Radeon RX 7800 XT</option>
+              </select>
+              <p id="psu-gpu-error" class="text-sm text-error" aria-live="polite"></p>
+            </div>
+            <div class="flex min-w-0 flex-col gap-2">
+              <label class="text-sm font-medium" for="psu-drives">Кількість накопичувачів</label>
+              <input id="psu-drives" name="drives" type="number" inputmode="numeric" min="0" max="8" step="1" value="1" required class="field min-h-11 w-full rounded-lg border-[1.5px] border-line bg-ink px-3 py-2 text-base text-white" aria-describedby="psu-drives-hint psu-drives-error">
+              <p id="psu-drives-hint" class="text-xs text-muted">Ціле число від 0 до 8.</p>
+              <p id="psu-drives-error" class="text-sm text-error" aria-live="polite"></p>
+            </div>
+            <div class="flex min-w-0 flex-col gap-2">
+              <label class="text-sm font-medium" for="psu-fans">Кількість вентиляторів</label>
+              <input id="psu-fans" name="fans" type="number" inputmode="numeric" min="0" max="15" step="1" value="3" required class="field min-h-11 w-full rounded-lg border-[1.5px] border-line bg-ink px-3 py-2 text-base text-white" aria-describedby="psu-fans-hint psu-fans-error">
+              <p id="psu-fans-hint" class="text-xs text-muted">Ціле число від 0 до 15.</p>
+              <p id="psu-fans-error" class="text-sm text-error" aria-live="polite"></p>
+            </div>
+            <div class="flex min-w-0 flex-col gap-2">
+              <label class="text-sm font-medium" for="psu-reserve">Запас потужності</label>
+              <select id="psu-reserve" name="reserve" class="field min-h-11 w-full rounded-lg border-[1.5px] border-line bg-ink px-3 py-2 text-base text-white" aria-describedby="psu-reserve-error">
+                <option value="20">20%</option>
+                <option value="30" selected>30%</option>
+                <option value="40">40%</option>
+              </select>
+              <p id="psu-reserve-error" class="text-sm text-error" aria-live="polite"></p>
+            </div>
+            <div class="flex min-w-0 flex-col gap-2">
+              <label class="text-sm font-medium" for="psu-own">Мій блок живлення, Вт</label>
+              <input id="psu-own" name="own" type="number" inputmode="numeric" min="200" max="2000" step="50" value="550" class="field min-h-11 w-full rounded-lg border-[1.5px] border-line bg-ink px-3 py-2 text-base text-white" aria-describedby="psu-own-error">
+              <p id="psu-own-error" class="text-sm text-error" aria-live="polite"></p>
+            </div>
+            <label class="flex min-h-11 cursor-pointer items-center gap-3 sm:col-span-2" for="psu-oc">
+              <input id="psu-oc" name="oc" type="checkbox" class="h-6 w-6 accent-primary">
+              <span class="text-sm">Планую розгін</span>
+            </label>
+            <button type="reset" class="min-h-11 rounded-lg border border-primary/40 px-4 text-sm text-primary hover:bg-primary/10 sm:col-span-2">Скинути</button>
+          </form>
+
+          <div class="flex min-w-0 flex-col gap-4 rounded-2xl border border-primary/30 bg-surface p-6">
+            <div aria-live="polite" aria-atomic="true">
+              <p class="text-sm text-muted">Рекомендована потужність</p>
+              <p class="break-words text-4xl font-bold text-primary md:text-5xl"><output id="psu-total">—</output></p>
+              <p class="text-muted">Орієнтовне навантаження: <span id="psu-load">—</span></p>
+              <p id="psu-status" class="text-sm text-muted">Для розрахунку потрібен увімкнений JavaScript.</p>
+            </div>
+
+            <div class="psu-bar" aria-hidden="true"><span data-seg="base"></span><span data-seg="cpu"></span><span data-seg="gpu"></span><span data-seg="extra"></span><span data-seg="oc"></span></div>
+            <ul class="flex flex-col gap-1 text-sm">
+              <li class="flex items-center justify-between gap-3"><span class="flex items-center gap-2"><span class="psu-dot" data-seg="base" aria-hidden="true"></span>Плата, пам’ять</span><span data-part="base">—</span></li>
+              <li class="flex items-center justify-between gap-3"><span class="flex items-center gap-2"><span class="psu-dot" data-seg="cpu" aria-hidden="true"></span>Процесор</span><span data-part="cpu">—</span></li>
+              <li class="flex items-center justify-between gap-3"><span class="flex items-center gap-2"><span class="psu-dot" data-seg="gpu" aria-hidden="true"></span>Відеокарта</span><span data-part="gpu">—</span></li>
+              <li class="flex items-center justify-between gap-3"><span class="flex items-center gap-2"><span class="psu-dot" data-seg="extra" aria-hidden="true"></span>Накопичувачі й вентилятори</span><span data-part="extra">—</span></li>
+              <li class="flex items-center justify-between gap-3"><span class="flex items-center gap-2"><span class="psu-dot" data-seg="oc" aria-hidden="true"></span>Розгін</span><span data-part="oc">—</span></li>
+            </ul>
+
+            <p id="psu-verdict" class="psu-verdict" role="status">—</p>
+
+            <details class="text-sm">
+              <summary class="min-h-11 cursor-pointer py-2 text-primary">Перевірити розрахунок вручну</summary>
+              <p id="psu-formula" class="break-words text-muted">—</p>
+            </details>
+          </div>
+        </div>
+
+        </div>
+      </div>
+    </section>
+
     <!-- features: Grid 1 → 2 → 4 -->
     <section class="py-12" id="features" aria-labelledby="features-title">
       <div class="mx-auto w-full max-w-[1200px] px-4">
         <header class="mb-8 flex flex-col gap-2">
-          <p class="text-sm font-semibold uppercase tracking-widest text-primary">02 / Можливості</p>
+          <p class="text-sm font-semibold uppercase tracking-widest text-primary">03 / Можливості</p>
           <h2 id="features-title" class="text-2xl font-bold leading-tight md:text-4xl">Не просто цифра. План для вашої збірки.</h2>
         </header>
 
@@ -291,7 +392,7 @@
     <section class="py-12" id="builds" aria-labelledby="builds-title">
       <div class="mx-auto w-full max-w-[1200px] px-4">
         <header class="mb-8 flex flex-col gap-2">
-          <p class="text-sm font-semibold uppercase tracking-widest text-primary">03 / Портфоліо</p>
+          <p class="text-sm font-semibold uppercase tracking-widest text-primary">04 / Портфоліо</p>
           <h2 id="builds-title" class="text-2xl font-bold leading-tight md:text-4xl">Приклади збірок під різні задачі</h2>
           <p class="max-w-[60ch] text-muted">Це навчальні сценарії, а не відгуки чи виміряні результати. Гортайте картки стрілками або свайпом.</p>
         </header>
@@ -408,7 +509,7 @@
     <section class="py-12" id="approach" aria-labelledby="approach-title">
       <div class="mx-auto w-full max-w-[1200px] px-4">
         <header class="mb-8 flex flex-col gap-2">
-          <p class="text-sm font-semibold uppercase tracking-widest text-primary">04 / Підхід</p>
+          <p class="text-sm font-semibold uppercase tracking-widest text-primary">05 / Підхід</p>
           <h2 id="approach-title" class="text-2xl font-bold leading-tight md:text-4xl">Ваш ПК. Ваші дані. Ваш контроль.</h2>
         </header>
 
@@ -434,7 +535,7 @@
     <section class="py-12" id="video" aria-labelledby="video-title">
       <div class="mx-auto w-full max-w-[1200px] px-4">
         <header class="mb-8 flex flex-col gap-2">
-          <p class="text-sm font-semibold uppercase tracking-widest text-primary">05 / Відео</p>
+          <p class="text-sm font-semibold uppercase tracking-widest text-primary">06 / Відео</p>
           <h2 id="video-title" class="text-2xl font-bold leading-tight md:text-4xl">Bottleneck у 2026: відео та поради</h2>
           <p class="max-w-[60ch] text-muted">Подивіться відео-пояснення, а нижче знайдіть короткі поради, як перевірити баланс CPU та GPU у сучасних іграх.</p>
         </header>
@@ -487,7 +588,7 @@
     <section class="py-12" id="feedback" aria-labelledby="feedback-title">
       <div class="mx-auto grid w-full max-w-[1200px] grid-cols-1 gap-8 px-4 lg:grid-cols-5">
         <div class="flex flex-col gap-4 lg:col-span-2">
-          <p class="text-sm font-semibold uppercase tracking-widest text-primary">06 / Зворотний зв’язок</p>
+          <p class="text-sm font-semibold uppercase tracking-widest text-primary">07 / Зворотний зв’язок</p>
           <h2 id="feedback-title" class="text-2xl font-bold leading-tight md:text-4xl">Знайшли неточність у розрахунку? Напишіть нам</h2>
           <p class="max-w-[48ch] text-muted">Розкажіть про помилку, ідею чи комплектуючі, яких не вистачає в калькуляторі. Ми читаємо кожне повідомлення.</p>
           <ul class="flex flex-col gap-3 text-sm text-muted">
@@ -593,7 +694,7 @@
     <section class="py-12" id="contacts" aria-labelledby="contacts-title">
       <div class="mx-auto grid w-full max-w-[1200px] grid-cols-1 gap-8 px-4 lg:grid-cols-5">
         <div class="flex flex-col gap-4 lg:col-span-2">
-          <p class="text-sm font-semibold uppercase tracking-widest text-primary">07 / Контакти</p>
+          <p class="text-sm font-semibold uppercase tracking-widest text-primary">08 / Контакти</p>
           <h2 id="contacts-title" class="text-2xl font-bold leading-tight md:text-4xl">Де нас знайти</h2>
           <address class="flex flex-col gap-3 not-italic text-muted">
             <span class="flex items-start gap-3"><i class="fa-solid fa-location-dot mt-1 text-primary" aria-hidden="true"></i> <span>м. Львів, вул. Митрополита Андрея, 5</span></span>
@@ -710,6 +811,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
   <script src="assets/js/media.js"></script>
+  <script src="assets/js/widget.js"></script>
   <script>
     // Мобільне меню: перемикаємо клас hidden та aria-expanded
     const menuToggle = document.getElementById('menu-toggle');
